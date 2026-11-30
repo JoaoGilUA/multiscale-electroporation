@@ -1,0 +1,6 @@
+column1_latex,column2_latex,column3_latex,column4_latex,column5_latex
+Domain,Explicit max $\bar a_k$,Predicted max $\bar a_k$,Four-domain max $A_k$,Active bias in $\bar a_k$
+Outer,0.9445,0.9398,0.9455,-0.01420
+Outer-middle,0.9848,0.9735,0.9745,-0.02009
+Inner-middle,0.9941,0.9887,0.9890,-0.00656
+Core,0.9957,0.9933,0.9944,-0.00536

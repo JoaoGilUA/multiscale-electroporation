@@ -52,7 +52,7 @@ def load(ds):
         metrics = z['metrics'].tolist()
         methods = z['methods'].tolist()
         scenarios = z['scenarios'].tolist()
-    assert metrics == METRICS and methods[0] == 'T' and (scenarios == ['lower', 'upper'])
+    assert metrics == METRICS and methods == ['T'] and scenarios == ['lower']
     a = a[:1]
     c = read(DATA / f'native_descriptors/{ds}_cells.csv')
     fam = c.family.to_numpy(int)

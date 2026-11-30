@@ -1,0 +1,5 @@
+dataset,A1V_first_peak_aggregate_mean_us,Aphi_first_peak_aggregate_mean_us,separation_us,operator
+277_1mm,3.0,997.3,994.3,Difference of earliest observed peaks of each aggregate equal-cell-mean trajectory
+405_1mm,2.9,995.5,992.6,Difference of earliest observed peaks of each aggregate equal-cell-mean trajectory
+653_1mm,2.9,995.1,992.2,Difference of earliest observed peaks of each aggregate equal-cell-mean trajectory
+1007_1mm,3.0,995.7,992.7,Difference of earliest observed peaks of each aggregate equal-cell-mean trajectory

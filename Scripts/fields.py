@@ -44,7 +44,7 @@ for case in ['predicted', 'explicit']:
         t = np.round(a[:, 0] * (1 if unit == 'us' else 1000000.0), 9)
         assert np.array_equal(t, EXPECTED), (p, 'time grid')
         assert len(set(t)) == 1336 and np.isfinite(a).all()
-        refpath = INPUT / case / (domain + '.txt')
+        refpath = ROOT / 'COMSOL' / 'Activation' / case.capitalize() / (domain + '.txt')
         ref = np.loadtxt(refpath)
         assert np.array_equal(np.round(ref[:, 0] * 1000000.0, 9), t)
         sigma = 0.2 + 0.4 * ref[:, 1]

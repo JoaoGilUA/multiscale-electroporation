@@ -24,7 +24,6 @@ def main():
     retention = []
     timing = []
     rank = []
-    expanded = []
     selected_retention = []
     for ds in DATASETS:
         z = np.load(DATA / f'native_descriptors/{ds}_family_native.npz')
@@ -83,16 +82,8 @@ def main():
             vm = int(np.argmax(means[0, :, names.index('A1V')]))
             phi = int(np.argmax(means[0, :, names.index('A_phi_ge_1e_4')]))
             timing.append({'dataset': ds, 'A1V_first_peak_aggregate_mean_us': float(time[vm]), 'Aphi_first_peak_aggregate_mean_us': float(time[phi]), 'separation_us': float(time[phi] - time[vm]), 'operator': 'Difference of earliest observed peaks of each aggregate equal-cell-mean trajectory'})
-            pi = names.index('phi_cell_mean')
-            ns = names.index('nstar_cell_mean')
-            small = np.pi * 6.5e-10 ** 2
-            elo = np.maximum(0, means[0, :, pi] - means[1, :, ns] * small)
-            ehi = np.maximum(0, means[1, :, pi] - means[0, :, ns] * small)
-            late = (time >= 995) & (time <= 1000)
-            post = (time >= 1100) & (time <= 1200)
-            expanded.append({'dataset': ds, 'lower_post_over_late': float(elo[post].mean() / ehi[late].mean()), 'upper_post_over_late': float(ehi[post].mean() / elo[late].mean()), 'operator': 'Unique observed-time windows; conservative phi/Ns component-envelope subtraction, not a product of meanNe and meanrp squared'})
     pd.DataFrame(selected_retention).to_csv(OUTPUT / 'physical/retention.csv', index=False)
-    for name, data in [('physical_descriptor_summary', summaries), ('physical_cell_peaks', peaks), ('physical_boundary_depth', depth), ('physical_temporal_profiles', profiles), ('physical_unique_window_retention', retention), ('physical_peak_timing', timing), ('physical_rank_comparison', rank), ('physical_expanded_area_retention_bounds', expanded)]:
+    for name, data in [('physical_descriptor_summary', summaries), ('physical_cell_peaks', peaks), ('physical_boundary_depth', depth), ('physical_temporal_profiles', profiles), ('physical_unique_window_retention', retention), ('physical_peak_timing', timing), ('physical_rank_comparison', rank)]:
         pd.DataFrame(data).to_csv(OUTPUT / 'physical' / (name + '.csv' + ('.gz' if name in ['physical_cell_peaks', 'physical_temporal_profiles'] else '')), index=False)
 if __name__ == '__main__':
     main()

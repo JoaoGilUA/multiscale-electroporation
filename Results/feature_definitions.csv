@@ -1,0 +1,46 @@
+order,feature,definition,source_type,inference_requires_explicit_response
+1,cell_count,Prescribed full virtual-cell count N,independently obtainable virtual geometry/context,False
+2,log_cell_count,log10(N),independently obtainable virtual geometry/context,False
+3,domain_size_um,Fixed context value 1000 um,independently obtainable virtual geometry/context,False
+4,nominal_field_V_per_m,"Fixed context value 35000 V/m, not actual field amplitude",independently obtainable virtual geometry/context,False
+5,applied_voltage_V,"Fixed context value 35 V, not source terminal evidence",independently obtainable virtual geometry/context,False
+6,center_x,geometry center x in um,independently obtainable virtual geometry/context,False
+7,center_y,geometry center y in um,independently obtainable virtual geometry/context,False
+8,center_z,geometry center z in um,independently obtainable virtual geometry/context,False
+9,x_norm,center_x/R,independently obtainable virtual geometry/context,False
+10,y_norm,center_y/R,independently obtainable virtual geometry/context,False
+11,z_norm,center_z/R,independently obtainable virtual geometry/context,False
+12,abs_center_x,abs(center_x),independently obtainable virtual geometry/context,False
+13,abs_center_y,abs(center_y),independently obtainable virtual geometry/context,False
+14,abs_center_z,abs(center_z),independently obtainable virtual geometry/context,False
+15,rho_um,Euclidean center radius rho,independently obtainable virtual geometry/context,False
+16,rho_norm,"rho/R, R=max center rho",independently obtainable virtual geometry/context,False
+17,radial_unit_x,center_x/rho;zero for central cell,independently obtainable virtual geometry/context,False
+18,radial_unit_y,center_y/rho;zero for central cell,independently obtainable virtual geometry/context,False
+19,radial_unit_z,center_z/rho;zero for central cell,independently obtainable virtual geometry/context,False
+20,shell_index,Successive inward graph depth,independently obtainable virtual geometry/context,False
+21,shell_norm,shell/maxshell,independently obtainable virtual geometry/context,False
+22,is_boundary_num,geometry boundary flag,independently obtainable virtual geometry/context,False
+23,is_non_boundary_num,1-is_boundary_num,independently obtainable virtual geometry/context,False
+24,is_center_cell,rho<=1e-9 um,independently obtainable virtual geometry/context,False
+25,neighbor_count,prescribed packing-neighbor count,independently obtainable virtual geometry/context,False
+26,coordination_deficit,maximum-minus-neighbor count,independently obtainable virtual geometry/context,False
+27,local_density_26um_per_um3,neighbor_count/(4*pi*26^3/3),independently obtainable virtual geometry/context,False
+28,distance_to_boundary_um,"R-rho, a radial proxy, not shortest membrane/boundary distance",independently obtainable virtual geometry/context,False
+29,distance_to_aggregate_center_um,rho,independently obtainable virtual geometry/context,False
+30,aggregate_outer_radius_um,"R=max center rho, excludes membrane radius",independently obtainable virtual geometry/context,False
+31,time_us,serialized observed time in us,pulse/time,False
+32,log10_t_us,"log10(max(time_us,1e-3)) with preserved floating-point serialization",pulse/time,False
+33,t_over_pulse_width,time_us/1000,pulse/time,False
+34,pulse_on,0<time_us<=1000,pulse/time,False
+35,pulse_phase_code,"0pre,1rise<=2,2active<999,3switch<=1005,4post",pulse/time,False
+36,Ex_center,Reference-field component V/m; mirror sign for x reflection,Reference-field-dependent,False
+37,Ey_center,Reference-field component V/m; mirror sign for y reflection,Reference-field-dependent,False
+38,Ez_center,Reference-field component V/m; unchanged under X/Y reflection,Reference-field-dependent,False
+39,normE_center,"Exported norm, checked against Euclidean component norm",Reference-field-dependent,False
+40,normE_center_norm,"normE_center/35000, not a bounded unit activation",Reference-field-dependent,False
+41,field_radial_component,"dot(E,center)/rho if rho>1e-12 and normE>1e-12;0 otherwise",Reference-field-dependent,False
+42,field_axis_alignment,abs(Ez)/normE if normE>1e-12;0 otherwise,Reference-field-dependent,False
+43,mu_field,"abs(dot(E,center))/(rho*normE) with same guards",Reference-field-dependent,False
+44,region_class_code,mappingouter0/middle1/inner2/core3/unknown-1; intermediate/interior labels remain unmapped-1,independently obtainable virtual geometry/context,False
+45,domain_regime_code,Original1mm1/application1007=2,independently obtainable virtual geometry/context,False

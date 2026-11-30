@@ -1,0 +1,9 @@
+column1_latex,column2_latex,column3_latex
+Descriptor,Mean abs. rel. diff (\%),Max abs. rel. diff (\%)
+Peak \(|V_m|\),0.009,0.017
+Peak \(N_e\),0.765,1.923
+Peak \(N_s\),0.784,1.896
+Peak \(\sigma_m\),0.669,2.011
+Peak time of \(|V_m|\),0.000,0.000
+Peak pore radius \(r_p\),0.000,0.000
+TMV-maximum angular displacement,0.000,0.000

@@ -1,0 +1,8 @@
+column1_latex,column2_latex,column3_latex,column4_latex,column5_latex,column6_latex,column7_latex
+Group,Rows,Cells,$R^2$,MAE,Relative MAE (\%),Bias
+All,1345352,1007,0.9895,0.00430,2.79,-0.00263
+Boundary-depth level 0,515696,386,0.9827,0.00555,3.67,-0.00255
+Boundary-depth level 4,50768,38,0.9977,0.00181,1.15,-0.00098
+Deepest boundary-depth level 5,1336,1,0.9986,0.00102,0.63,-0.00009
+Active pulse,1066413,1007,0.3705,0.00488,2.68,-0.00328
+Turn-off window,61427,1007,0.9921,0.00331,4.20,-0.00085

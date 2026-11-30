@@ -1,0 +1,6 @@
+column1_latex,column2_latex,column3_latex,column4_latex,column5_latex
+Domain,Peak activation,Mean active-pulse activation,Activation at 1000 \us{},Peak conductivity (S/m)
+Outer,0.945485,0.902090,0.902483,0.578194
+Outer-middle,0.974457,0.923309,0.926508,0.589783
+Inner-middle,0.988971,0.934572,0.945972,0.595589
+Core,0.994390,0.941479,0.945392,0.597756

@@ -42,28 +42,27 @@ def geometry(x, metadata_center):
     assert abs(w.sum() / expected - 1) < 1e-09
     return {'unique': unique, 'inverse': inv, 'counts': counts, 'u': u, 'tri': tri, 'weights': np.stack([w / w.sum()]), 'center': c, 'radius': radius, 'area_T': w.sum(), 'fitted_reference_area': expected, 'nominal_reference_area': 4 * np.pi * 100 / 2 ** len(cuts), 'max_radial_residual': float(max(abs(radial - radius))), 'cuts': cuts, 'closure_faces_excluded': int(closure.sum())}
 
-def envelopes(g, states):
-    """states[node,time,scalar]; phi was computed per complete source row."""
+def lower_values(g, states):
     shape = (len(g['unique']),) + states.shape[1:]
     lo = np.full(shape, np.inf)
-    hi = np.full(shape, -np.inf)
     np.minimum.at(lo, g['inverse'], states)
-    np.maximum.at(hi, g['inverse'], states)
-    return (lo, hi)
+    return lo
 
-def reduce(g, lo, hi):
+
+def reduce(g, lo):
     nt = lo.shape[1]
-    out = np.zeros((1, 2, nt, 12))
-    for scenario, z in enumerate([lo, hi]):
-        fields = [z[:, :, 0] >= t for t in [1e-05, 0.0001, 0.001]] + [z[:, :, 1] >= 1]
-        fields += [z[:, :, i] for i in [0, 5, 3, 4, 2, 1, 6]] + [z[:, :, 0] >= 0.01]
-        weights = np.repeat(g['weights'], 2, axis=0)
-        for k, f in enumerate(fields):
-            out[:, scenario, :, k] = (weights @ f)[:1]
+    out = np.zeros((1, 1, nt, 12))
+    fields = [lo[:, :, 0] >= t for t in [1e-5, 1e-4, 1e-3]]
+    fields += [lo[:, :, 1] >= 1]
+    fields += [lo[:, :, i] for i in [0, 5, 3, 4, 2, 1, 6]]
+    fields += [lo[:, :, 0] >= 0.01]
+    for k, f in enumerate(fields):
+        out[:, 0, :, k] = g['weights'] @ f
     assert np.isfinite(out).all()
-    assert out[:, :, :, :4].min() > -1e-12 and out[:, :, :, :4].max() < 1 + 1e-12
-    assert np.all(out[:, :, :, 2] <= out[:, :, :, 1] + 1e-12) and np.all(out[:, :, :, 1] <= out[:, :, :, 0] + 1e-12)
-    assert np.all(out[:, 0] <= out[:, 1] + 1e-08 * np.maximum(1, abs(out[:, 1])))
+    assert out[:, :, :, :4].min() > -1e-12
+    assert out[:, :, :, :4].max() < 1 + 1e-12
+    assert np.all(out[:, :, :, 2] <= out[:, :, :, 1] + 1e-12)
+    assert np.all(out[:, :, :, 1] <= out[:, :, :, 0] + 1e-12)
     return out
 
 
@@ -116,14 +115,14 @@ def reduce_export(source, centers, variables_per_time, times_s, temporary_path):
         states.flush()
         dist, assignment = cKDTree(centers).query(xyz)
         assert max(abs(dist - 10)) < .03
-        out = np.empty((1, 2, len(centers), nt, 12))
+        out = np.empty((1, 1, len(centers), nt, 12))
         for j, center in enumerate(centers):
             ids = np.flatnonzero(assignment == j)
             g = geometry(xyz[ids], center)
             raw = np.array(states[ids])
-            lo, hi = envelopes(g, raw)
-            out[:, :, j] = reduce(g, lo, hi)
-            del raw, lo, hi
+            lo = lower_values(g, raw)
+            out[:, :, j] = reduce(g, lo)
+            del raw, lo
         return dict(values=out, times_us=times, xyz=xyz, assignment=assignment)
     finally:
         del states
@@ -133,20 +132,19 @@ def reduce_export(source, centers, variables_per_time, times_s, temporary_path):
 
 
 def combine(parts):
-    """Combine observed export times; retain the lower and upper values at seams."""
-    times = np.unique(np.concatenate([np.round(p['times_us'], 9) for p in parts]))
+    times = np.unique(np.concatenate([
+        np.round(p['times_us'], 9) for p in parts
+    ]))
     nf = parts[0]['values'].shape[2]
-    a = np.empty((1, 2, nf, len(times), 12))
-    a[:, 0] = np.inf
-    a[:, 1] = -np.inf
+    a = np.full((1, 1, nf, len(times), 12), np.inf)
     for part in parts:
         ix = np.searchsorted(times, np.round(part['times_us'], 9))
-        v = part['values'][:1]
+        v = part['values']
         for q, k in enumerate(ix):
             a[:, 0, :, k] = np.minimum(a[:, 0, :, k], v[:, 0, :, q])
-            a[:, 1, :, k] = np.maximum(a[:, 1, :, k], v[:, 1, :, q])
     assert np.isfinite(a).all()
-    assert a[:, :, :, :, :4].min() >= -1e-12 and a[:, :, :, :, :4].max() <= 1 + 1e-12
+    assert a[:, :, :, :, :4].min() >= -1e-12
+    assert a[:, :, :, :, :4].max() <= 1 + 1e-12
     assert np.all(a[:, :, :, :, 2] <= a[:, :, :, :, 1] + 1e-12)
     assert np.all(a[:, :, :, :, 1] <= a[:, :, :, :, 0] + 1e-12)
     return times, a

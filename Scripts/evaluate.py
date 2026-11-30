@@ -112,13 +112,11 @@ def analyse(ds, design, ntimes=1336):
     for j, target in enumerate(pn['targets'].tolist()):
         k = TARGETS.index(target)
         lo = z['y_lower'][mask, k]
-        hi = z['y_upper'][mask, k]
         p = pn['predictions'][mask, j]
         Y = lo[order].reshape(len(cells), ntimes)
         P = p[order].reshape(Y.shape)
         common = {'dataset': ds, 'design': design, 'target': target, 'n_times': ntimes, 'n_cells': len(cells), 'evaluation_status': 'validation' if ds in VAL else 'post_selection'}
-        for scenario, y in [('lower', lo), ('upper', hi)]:
-            records.append({**common, 'scenario': scenario, 'negative_predictions': int(np.count_nonzero(p < 0)), **scores(y, p)})
+        records.append({**common, 'scenario': 'lower', 'negative_predictions': int(np.count_nonzero(p < 0)), **scores(lo, p)})
         for typ, a in [('phase', phase(t)), ('depth', depth)]:
             for value in np.unique(a):
                 ii = a == value

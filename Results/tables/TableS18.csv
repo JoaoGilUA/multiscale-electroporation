@@ -1,0 +1,7 @@
+column1_latex,column2_latex,column3_latex,column4_latex,column5_latex,column6_latex
+Cells,$\Delta$ peak $|V_m|$,$\Delta$ peak \AoneV{},$\Delta$ peak \Aphi{},$\Delta$ peak $\bar{\phi}_{\mathrm{cell}}$,"$\Delta$ peak $\sigma_{m,\mathrm{mean}}$"
+21,+0.11\%,+0.1009\%,+0.0172\%,+1.6935\%,+1.2765\%
+71,+0.30\%,+0.2236\%,+1.8995\%,+5.3954\%,+4.4241\%
+131,+0.50\%,+0.6351\%,+4.4810\%,+10.6400\%,+7.3318\%
+205,+0.78\%,+1.2185\%,+6.7463\%,+15.1421\%,+13.2595\%
+277,+1.01\%,+1.0655\%,+12.0630\%,+37.0985\%,+15.1786\%

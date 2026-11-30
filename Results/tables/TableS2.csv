@@ -1,0 +1,6 @@
+column1_latex,column2_latex,column3_latex,column4_latex,column5_latex,column6_latex
+Case,Membrane element size (\um{}),Elements,Cathodic peak (V / \us{}),Anodic peak (V / \us{}),Max deviation vs finest (\%)
+Smith reference,-,-,1.02 / 0.93,1.58 / 1.24,-
+Finer mesh,0.25-0.10,9776,1.01 / 0.92,1.55 / 1.22,0.00
+Fine mesh,1.00-0.50,2468,1.01 / 0.92,1.55 / 1.22,0.00
+Normal mesh,2.00-1.00,1376,1.01 / 0.92,1.55 / 1.22,0.48

@@ -1,0 +1,10 @@
+column1_latex,column2_latex,column3_latex,column4_latex
+Metric,Dense export,Reduced export,Difference
+\(|V_m|\) drop (\%),1.310099,1.310107,0.000008
+\(N_e\) drop (\%),21.812111,21.812104,-0.000007
+\(N_s\) drop (\%),22.146730,22.146722,-0.000008
+\(\sigma_m\) drop (\%),26.995938,26.963027,-0.032911
+\(|V_m|\) peak-time spread (\us{}),0.250,0.250,0.000
+Median \(N_e\) peak time (\us{}),1.200,1.200,0.000
+Median \(N_s\) peak time (\us{}),1.070,1.070,0.000
+Median \(\sigma_m\) peak time (\us{}),45.100,45.000,-0.100

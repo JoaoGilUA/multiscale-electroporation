@@ -1,0 +1,6 @@
+column1_latex,column2_latex,column3_latex,column4_latex,column5_latex
+Mesh,Resolution setting (\um{}),Elements,Cathodic peak (V / \us{}),Anodic peak (V / \us{})
+"Normal, no boundary layer",2.00-1.00,29210,0.98 / 1.10,1.47 / 2.20
+"Fine, no boundary layer",1.00-0.50,71146,0.98 / 1.10,1.47 / 2.20
+"Coarse, no boundary layer",5.00-2.00,12937,0.98 / 1.10,1.47 / 2.20
+Coarse with boundary layer,5.00-2.00,15489,0.98 / 1.10,1.47 / 2.20

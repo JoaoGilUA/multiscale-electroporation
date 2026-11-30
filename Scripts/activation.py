@@ -43,7 +43,6 @@ def main():
     t = z['time_us']
     depth = z['depth']
     lo = z['y_lower'][:, 0]
-    hi = z['y_upper'][:, 0]
     times = np.unique(t)
     domains = {'outer': depth == 0, 'outer_middle': np.isin(depth, [1, 2]), 'inner_middle': depth == 3, 'core': depth >= 4}
     expected = {'outer': 386, 'outer_middle': 466, 'inner_middle': 116, 'core': 39}
@@ -58,19 +57,17 @@ def main():
             index = index[order]
             P = np.clip(p[index, 0] / ref, 0, 1).reshape(expected[name], len(times))
             L = np.clip(lo[index] / ref, 0, 1).reshape(P.shape)
-            H = np.clip(hi[index] / ref, 0, 1).reshape(P.shape)
             med = np.median(P, axis=0)
             med[times == 0] = 0
             sig = 0.2 + 0.4 * med
             assert np.all((sig >= 0.2) & (sig <= 0.6))
             mean = P.mean(axis=0)
             lowmean = L.mean(axis=0)
-            highmean = H.mean(axis=0)
             active = (times > 0) & (times < 1000)
             table = pd.DataFrame({'time_s': times * 1e-06, 'activation': med, 'conductivity_S_per_m': sig})
             table.to_csv(functions / f'{normal}_{name}_prescribed.csv', index=False)
             for j, time in enumerate(times):
-                rows.append({'normalization': normal, 'reference': ref, 'domain': name, 'n_cells': expected[name], 'time_us': time, 'predicted_mean_normalized_activation': float(mean[j]), 'explicit_T_lower_mean_normalized_activation': float(lowmean[j]), 'explicit_T_upper_mean_normalized_activation': float(highmean[j]), 'prescribed_median_activation': float(med[j]), 'prescribed_conductivity_S_per_m': float(sig[j]), 'explicit_T_lower_median_activation': float(np.median(L[:, j])) if time else 0.0, 'explicit_T_upper_median_activation': float(np.median(H[:, j])) if time else 0.0})
+                rows.append({'normalization': normal, 'reference': ref, 'domain': name, 'n_cells': expected[name], 'time_us': time, 'predicted_mean_normalized_activation': float(mean[j]), 'explicit_T_lower_mean_normalized_activation': float(lowmean[j]), 'prescribed_median_activation': float(med[j]), 'prescribed_conductivity_S_per_m': float(sig[j]), 'explicit_T_lower_median_activation': float(np.median(L[:, j])) if time else 0.0})
             summaries.append({'normalization': normal, 'domain': name, 'n_cells': expected[name], 'reference': ref, 'peak_prescribed_activation': float(med.max()), 'mean_active_prescribed_activation': float(med[active].mean()), 'activation_at1000us': float(med[times == 1000][0]), 'peak_conductivity_S_per_m': float(sig.max()), 'peak_explicit_regional_mean': float(lowmean.max()), 'peak_predicted_regional_mean': float(mean.max()), 'active_mean_regional_bias': float((mean - lowmean)[active].mean()), 'active_definition': '0<t<1000us, equal UNIQUE observed-time weights'})
     curves = pd.DataFrame(rows)
     curves.to_csv(functions / 'four_domain_curves.csv.gz', index=False)

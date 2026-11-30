@@ -1,0 +1,29 @@
+dataset,descriptor,retention,color,group
+277,N,0.999964886772302,#2563EB,pore-number state
+405,N,0.99996481369659962,#2563EB,pore-number state
+653,N,0.99996902408078359,#2563EB,pore-number state
+1007,N,0.99996489279690159,#2563EB,pore-number state
+277,Ne,1.0093571001380253,#2563EB,pore-number state
+405,Ne,1.0091756362539843,#2563EB,pore-number state
+653,Ne,1.0093583080056729,#2563EB,pore-number state
+1007,Ne,1.009480335171395,#2563EB,pore-number state
+277,rp,0.1468808612859063,#EA580C,radius/area state
+405,rp,0.14688652603418359,#EA580C,radius/area state
+653,rp,0.14667281370201429,#EA580C,radius/area state
+1007,rp,0.1465568462519454,#EA580C,radius/area state
+277,phi,0.082169282142968703,#EA580C,radius/area state
+405,phi,0.084105853075962106,#EA580C,radius/area state
+653,phi,0.082809024673933807,#EA580C,radius/area state
+1007,phi,0.082244823846105694,#EA580C,radius/area state
+277,A_phi_ge_1e_4,0.1851392336794678,#D97706,thresholded occupied area
+405,A_phi_ge_1e_4,0.18600425799017931,#D97706,thresholded occupied area
+653,A_phi_ge_1e_4,0.18366932068459149,#D97706,thresholded occupied area
+1007,A_phi_ge_1e_4,0.18101232704841,#D97706,thresholded occupied area
+277,sigma_m,0.011642854103221899,#059669,conductivity
+405,sigma_m,0.011970843455390401,#059669,conductivity
+653,sigma_m,0.011917734441686799,#059669,conductivity
+1007,sigma_m,0.011662210843072901,#059669,conductivity
+277,Ne_pi_rp2,0.074643207395552538,#EA580C,radius/area state
+405,Ne_pi_rp2,0.076340080247720862,#EA580C,radius/area state
+653,Ne_pi_rp2,0.075194412954903103,#EA580C,radius/area state
+1007,Ne_pi_rp2,0.074535790773949243,#EA580C,radius/area state
